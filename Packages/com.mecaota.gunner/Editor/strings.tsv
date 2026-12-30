@@ -1,0 +1,159 @@
+key	ja	en
+gunner.language	言語	Language
+gunner.test.hello	こんにちは、Gunner です。	Hello from Gunner.
+gunner.test.missing_en	日本語だけの項目	
+gunner.language.auto	エディタに合わせる	Follow the editor
+button.fix	直す	Fix
+button.recheck	再点検	Recheck
+check.all_ok	問題は見つかりませんでした。	No problems found.
+check.l10n.missing	文字列の抜け: {0}	Missing text: {0}
+check.rig.no_emitter	射出口がありません。一覧の「+」で欄を足し、GunnerEmitter を付けた GameObject を入れてください	No emitter. Add a row with + in the emitter list and assign a GameObject with a GunnerEmitter
+check.rig.too_many_emitters	射出口が多すぎます(最大 {0})	Too many emitters (max {0})
+check.rig.null_emitter	射出口の欄に空きがあります	An emitter slot is empty
+check.rig.no_particle	射出口 {0} にパーティクルがありません(当たりは記録されます)	Emitter {0} has no particles (hits are still recorded)
+check.rig.hits_zero	記録数が 0 です	Hit records is 0
+check.rig.many_hits	記録数が {0} を超えています({0} 件までしか使われません)	More than {0} hit records (only {0} are used)
+check.rig.object_sync	VRC Object Sync と同じ GameObject には置けません(子へ移してください)	Cannot share a GameObject with VRC Object Sync (move it to a child)
+check.rig.null_mover	動く物の欄に空きがあります	A moving object slot is empty
+check.rig.null_receiver	受け手の欄に空きがあります	A receiver slot is empty
+check.rig.receiver_unlisted	受け手の登録漏れ: {0}	Receiver not registered: {0}
+check.rig.extra_null	連動ボーンの欄に空きがあります	A linked bone slot is empty
+check.rig.extra_not_ancestor	連動ボーン {0} が先端のボーンの祖先ではありません(使われません)	Linked bone {0} is not an ancestor of the tip bone (ignored)
+check.rig.extra_duplicate	連動ボーン {0} が重複しています	Linked bone {0} is listed twice
+check.rig.extra_shared	連動ボーン {0} が別の連動にも使われています(回転が二重に書かれます)	Linked bone {0} is also used by another link (it would be turned twice)
+check.rig.chain_long	連動するボーンが6本を超えています: {0}	More than 6 linked bones in a chain: {0}
+check.rig.impact_in_rig	着弾音の音源 {0} が rig の配下にあります。当たった点へ動かす音源が rig につられて動いたり、rig の一部を動かしたりするので、rig の外に置いてください	Impact sound source {0} is under the rig. It would follow the rig, or move part of the rig when moved to the hit point, so place it outside the rig
+check.rig.angle_over	狙える角度が180度を超えています: {0}	Aim limit is over 180 degrees: {0}
+check.rig.angle_link	狙える角度が170度を超えています。真後ろ近くでボーンが跳ぶことがあるので、連動する射出口は170度までにしてください: {0}	Aim limit over 170 degrees. Bones can jump near straight back, so keep linked emitters at 170 degrees or less: {0}
+check.emitter.no_pivot	Target Rotation Transform の 1 行目(射出の向き)が空です	The first row (aim) of Target Rotation Transform is empty
+check.emitter.unlisted	どの GunnerController の射出口の一覧にも入っていません	Not in any GunnerController's emitter list
+check.emitter.no_anim_fire	撃つ前のクリップ {0} に Animation Event(SendCustomEvent、_AnimFire)がないため、撃てません	Pre-fire clip {0} has no Animation Event (SendCustomEvent, _AnimFire), so it never shoots
+check.rig.animator_unsynced	Animator のレイヤーやパラメーターが、射出口のクリップと合っていません。「Animator にそろえる」を押してください	The Animator's layers or parameters do not match the emitters' clips. Press Sync Animator
+check.particle.not_world	パーティクル {0} が World simulation space ではありません	Particles {0} are not in World simulation space
+check.particle.autoplay	パーティクル {0} が自動で再生されます(Play On Awake / Looping)	Particles {0} play by themselves (Play On Awake / Looping)
+check.hand.no_rig	GunnerController が未設定です	No GunnerController set
+check.hand.no_input	GunnerPickupInput が未設定です	No GunnerPickupInput set
+check.hand.input_unwired	入力の Controller がこの球を指していません	The input's Controller is not this ball
+check.hand.window_single	この球が使う射出口の中に、撃ち方が「連射」のものがないため、「離してから」は効きません	None of this ball's emitters fires in Stream mode, so "After release" has no effect
+check.hand.mask_hits_ball	弾が球に当たります(射出口のパーティクルの Collides With にレイヤー {0} が入っています)	Shots can hit the ball (layer {0} is in an emitter particle system's Collides With)
+check.hand.all_emitters	狙う射出口の組が 0 のため、撃ち方が連射の射出口すべて({0}個)から連射が出ます	The stream comes out of all {0} Stream emitters (emitter set is 0)
+check.input.no_controller	Controller が未設定です	No Controller set
+check.input.no_pickup	同じ GameObject に VRC Pickup がありません	No VRC Pickup on this GameObject
+check.input.pickup_elsewhere	Pickup の欄が別の物を指しています	The Pickup field points elsewhere
+check.input.autohold	AutoHold が Yes でないため、トリガーが届きません	AutoHold is not Yes, so the trigger never arrives
+check.input.no_object_sync	VRC Object Sync がなく、ほかの人には球が動いて見えません	No VRC Object Sync: others will not see the ball move
+GunnerController.muzzles	射出口	Emitters
+GunnerController.section.hit	当たり判定	Hit detection
+GunnerController.section.shot	射撃	Shooting
+GunnerController.section.bone	ボーン連動	Bone link
+GunnerController.about	指定した位置から弾やパーティクルを撃ち出す部品。	Shoots bullets or particles from the set positions.
+GunnerController.emitters.numberNote	並べ替え・外すと射出口の番号が変わるので、「Animator にそろえる」を押し直し、GunnerHandController の useEmitters と GunnerAutoAim の emitterSwitches・firePayloads も直す	Reordering or removing emitters changes their numbers, so press Sync Animator again and update useEmitters on GunnerHandController and emitterSwitches and firePayloads on GunnerAutoAim
+list.multi	複数選択中は一覧を編集できません	Lists cannot be edited while multiple objects are selected
+GunnerEmitter.about	射出口1つの設定。GunnerController の射出口の一覧に入れて使う。	Settings for one emitter. Add it to a GunnerController's emitter list.
+GunnerEmitter.owner	射出口 {0}(GunnerController: {1})	Emitter {0} (GunnerController: {1})
+GunnerEmitter.turns	Target Rotation Transform	Target Rotation Transform
+GunnerEmitter.turns.tip	狙いで回す Transform。1 行目は弾を出す射出の向きで、+Z が撃つ向きの初期値。2 行目からは連動するボーン(先端 → 根元)で、3 行目からは先端の祖先に限る。ボーンには狙いの角度を等分して回す	Transforms the aim turns. Row 1 is the aim the shots leave from; +Z is the rest direction. From row 2 are the linked bones (tip → root); from row 3 they must be ancestors of the tip. The aim angle is split evenly across the bones
+GunnerEmitter.turns.aim	射出の向き	Aim
+GunnerEmitter.turnLimits	可動域	Limit
+GunnerEmitter.turnLimits.tip	回せる角度の上限(度)。1 行目は射出口が狙える角度で、撃つ向きの初期値から測る。ボーンの行は 1 本あたりの上限で、鎖全体ではこの値 × ボーンの数まで曲がる。0 なら回さない	Turn limit in degrees. Row 1 is how far the emitter can aim from the rest direction. A bone row is the limit per bone; the whole chain can turn this value × the number of bones. 0 = no turn
+GunnerEmitter.card.fire	発射	Fire
+GunnerEmitter.card.impact	着弾	Impact
+GunnerEmitter.card.stream	連射	Stream
+GunnerEmitter.card.follow	ボーン連動の設定	Bone link settings
+GunnerEmitter.shotParticle	パーティクル	Particles
+GunnerEmitter.shotParticle.tip	撃つときに出すパーティクル。Simulation Space は World にする。弾が当たるレイヤーは、このパーティクルの Collision > Collides With で決める(Collision を切っていても、この値は使う)	Particles shot from the emitter. Set Simulation Space to World. Shots hit the layers in this particle system's Collision > Collides With (used even when Collision is off)
+GunnerController.movers	動く物	Moving objects
+GunnerController.movers.tip	当たった跡がこの物に付いて動く	Hits on these follow them
+GunnerController.receivers	受け手	Receivers
+GunnerController.receivers.tip	着弾を知らせる相手	Notified of every hit
+GunnerEmitter.fireMode	撃ち方	Fire mode
+GunnerEmitter.fireMode.opt	単発|連射	Single|Stream
+GunnerEmitter.fireMode.tip	トリガーを押したときの、この射出口の撃ち方。単発: 押すたびに1回撃つ。連射: 押している間、出し続ける	How this emitter shoots when the trigger is pressed. Single: one shot per press. Stream: keeps shooting while held
+GunnerController.maxHits	記録数	Hit records
+GunnerController.fireAnimator	撃つ前のアニメ	Pre-fire animator
+GunnerController.fireAnimator.tip	撃つ前にアニメを流す Animator。撃つ前のクリップを入れた射出口は、アニメの合図(_AnimFire)で撃つ。クリップが空の射出口と、この欄が空のときはすぐ撃つ。rig は Animator と同じ GameObject に置く	Animator played before shooting. Emitters with a pre-fire clip shoot on the animation's signal (_AnimFire). Emitters without one, or with this field empty, shoot at once. Put the rig on the same GameObject as the Animator
+GunnerController.syncAnimator	Animator にそろえる	Sync Animator
+GunnerController.syncAnimator.noController	「Animator にそろえる」: 撃つ前のアニメ(fireAnimator)に Animator Controller が入っていません(Override Controller は使えません)	Sync Animator: the pre-fire animator (fireAnimator) has no Animator Controller (Override Controllers are not supported)
+GunnerEmitter.preFireClip	撃つ前のクリップ	Pre-fire clip
+GunnerEmitter.preFireClip.tip	撃つ前に流すクリップ。撃つ瞬間に Animation Event(SendCustomEvent、_AnimFire)を置く。空ならすぐ撃つ。入れたら rig の「Animator にそろえる」を押す。同じ部位を動かす射出口には同じクリップを入れる	Clip played before shooting. Put an Animation Event (SendCustomEvent, _AnimFire) at the moment to shoot. Empty: shoot at once. After setting it, press Sync Animator on the rig. Use the same clip on emitters that move the same body part
+GunnerEmitter.postFireClip	撃った後のクリップ	Post-fire clip
+GunnerEmitter.postFireClip.tip	撃った後に流すクリップ。空なら休みに戻る	Clip played after shooting. Empty: return to rest
+GunnerController.maxHits.tip	この端末で記録する着弾の数(1〜16)。Android で減らしても PC とずれない	Hits recorded on this device (1-16). Lowering it on Android stays in step with PC
+GunnerEmitter.shotSpeed	弾の速さ(m/秒)	Shot speed (m/s)
+GunnerEmitter.shotSpeed.tip	メートル毎秒	Metres per second
+GunnerEmitter.maxRange	射程(m)	Range (m)
+GunnerEmitter.maxRange.tip	メートル	Metres
+GunnerEmitter.castRadius	弾の半径(m)	Shot radius (m)
+GunnerEmitter.castRadius.tip	当たり判定の太さ(メートル)	Hit test thickness (metres)
+GunnerController.playerRadius	体の太さ	Body radius
+GunnerController.playerRadius.tip	目の高さに対する割合	Share of the eye height
+GunnerController.recheckOnImpact	ぶつかった瞬間に確かめる	Recheck on impact
+GunnerController.recheckOnImpact.tip	撃たれた本人の端末で、弾が体にぶつかる位置まで来た瞬間に、まだ体に触れているかを確かめ直す。外れていれば本人の端末では当たりにしない	On the hit player's own device, check again when the shot reaches the body; if the body has moved away, the hit does not count there
+GunnerController.recheckSlack	確かめ直しの余裕(m)	Recheck slack (m)
+GunnerController.recheckSlack.tip	ぶつかった瞬間の確かめ直しで体の半径に足す余裕(メートル)。動いていないのに手足をかすめた弾が外れ扱いにならないようにする	Margin added to the body radius for the impact recheck (metres), so a shot that grazed an arm or leg is not dropped when the player did not move
+GunnerEmitter.streamRate	連射の量(個/秒)	Stream rate (/s)
+GunnerEmitter.streamRate.tip	1秒あたりのパーティクルの数	Particles per second
+GunnerEmitter.streamHitInterval	当たりの間隔(秒)	Hit interval (s)
+GunnerEmitter.streamHitInterval.tip	連射が当たり続ける間の、射出口ごとの記録の間隔(秒)	Seconds between hit records per emitter while the stream keeps hitting
+GunnerEmitter.streamCollide	連射の当たり判定	Stream collision
+GunnerEmitter.streamCollide.tip	入れると、この射出口の連射が当たった所を記録する。球などが実行中に、すべての射出口の判定をまとめて切ることがある	When on, this emitter's stream records hits. A controller may switch collision off for all emitters at runtime
+GunnerController.boneFollow	最初から連動する	Linked at start
+GunnerController.boneFollow.tip	開始時に、狙いに合わせてボーンを回すかどうか。実行中は BoneFollowOn / BoneFollowOff で切り替える	Whether the bones turn with the aim at start. Switch at runtime with BoneFollowOn / BoneFollowOff
+GunnerEmitter.boneStrength	連動の割合(0〜1)	Link share (0-1)
+GunnerEmitter.boneStrength.tip	狙いの角度のうち、ボーンが受け持つ割合(0〜1)。残りは射出口だけが向く	Share of the aim angle the bones take (0-1). The emitter turns the rest by itself
+GunnerEmitter.boneSmooth	追いつく速さ(/秒)	Catch-up rate (/s)
+GunnerEmitter.boneSmooth.tip	毎秒、残りの角度をどれだけ詰めるか。大きいほど早く追いつき、小さいほどなめらか	Per second, share of the remaining angle closed. Higher catches up faster, lower is smoother
+GunnerEmitter.boneMinSpeed	最低の速さ(度/秒)	Minimum speed (°/s)
+GunnerEmitter.boneMinSpeed.tip	度毎秒	Degrees per second
+GunnerEmitter.boneMaxSpeed	最高の速さ(度/秒、0 = 上限なし)	Maximum speed (°/s, 0 = no limit)
+GunnerEmitter.boneMaxSpeed.tip	ボーンが追従して回る速さの上限(度毎秒)。0 なら上限なし	Upper limit of the bone's follow speed (degrees per second). 0 = no limit
+GunnerEmitter.fireSource	発射音の音源	Fire sound source
+GunnerEmitter.fireSource.tip	音源はその場で鳴らす(動かさない)。射出口の近くに置く。音量・聞こえる距離は AudioSource で決める。空なら鳴らさない	Played where it is (not moved). Place it near the emitter. Set the volume and range on the AudioSource. Empty = silent
+GunnerEmitter.fireClip	発射音	Fire sound
+GunnerEmitter.fireClip.tip	発射音の音源で鳴らすクリップ。空なら音源に入っているクリップを鳴らす(音源を複数の射出口で共有していると、最後に入れたクリップが鳴る)	The clip played on the fire sound source. Empty = the clip already on the source (with a shared source, the clip put on it last)
+GunnerEmitter.fireMinInterval	発射音の最短間隔(秒)	Fire sound min interval (s)
+GunnerEmitter.fireMinInterval.tip	発射音の再生中は、再生位置(AudioSource の time)がこの秒数に達するまで次の発射音を鳴らさない(鳴り終わった後なら次が鳴る)。0 なら毎回頭から鳴らし直す	While the fire sound is playing, the next one is skipped until its playback position (the AudioSource's time) reaches this many seconds (once it ends, the next one plays). 0 = restart it every time
+GunnerEmitter.impactSource	着弾音の音源	Impact sound source
+GunnerEmitter.impactSource.tip	この射出口の弾が当たった点へ音源を動かして鳴らす。rig の外に置く。空なら鳴らさない	Moved to where this emitter's shot hits and played. Place it outside the rig. Empty = silent
+GunnerEmitter.impactClip	着弾音	Impact sound
+GunnerEmitter.impactClip.tip	着弾音の音源で鳴らすクリップ。空なら音源に入っているクリップを鳴らす(音源を複数の射出口で共有していると、最後に入れたクリップが鳴る)	The clip played on the impact sound source. Empty = the clip already on the source (with a shared source, the clip put on it last)
+GunnerEmitter.impactMinInterval	着弾音の最短間隔(秒)	Impact sound min interval (s)
+GunnerEmitter.impactMinInterval.tip	着弾音の再生中は、再生位置(AudioSource の time)がこの秒数に達するまで次の着弾音を鳴らさない(鳴り終わった後なら次が鳴る)。0 なら毎回頭から鳴らし直す。着弾パーティクルは間引かない	While the impact sound is playing, the next one is skipped until its playback position (the AudioSource's time) reaches this many seconds (once it ends, the next one plays). 0 = restart it every time. Impact particles are not skipped
+GunnerEmitter.impactParticle	着弾パーティクル	Impact particles
+GunnerEmitter.impactParticle.tip	この射出口の弾が当たった点で出すパーティクル。空なら出さない。+Z が飛び散る向き。Simulation Space は World にする	Particles shown where this emitter's shot hits. Empty = none. +Z is the splash direction. Set Simulation Space to World
+GunnerEmitter.impactBurst	着弾パーティクルの数	Impact burst
+GunnerEmitter.impactBurst.tip	1回の着弾で出す数(最低1)	Particles per hit (at least 1)
+GunnerHandController.rig	GunnerController	GunnerController
+GunnerHandController.rig.tip	この球で撃つ rig	The rig this ball shoots
+GunnerHandController.input	入力	Input
+GunnerHandController.input.tip	同じ球の GunnerPickupInput。持つ手とトリガーを読む	The GunnerPickupInput on this ball. Reads the hand and the trigger
+GunnerHandController.hold	移動ロック	Move hold
+GunnerHandController.hold.tip	任意。空なら撃つ間も歩ける	Optional. Empty = the player can walk while shooting
+GunnerHandController.emitter	射出口の番号	Emitter index
+GunnerHandController.emitter.tip	使う射出口。-1 ならすべて。射出口の番号を入れると、持っている間はその射出口だけで狙い、撃つ(使う射出口の組より優先)。撃ち方は射出口ごとの設定に従う	Emitter to use. -1 = all. With a number, only that emitter aims and shoots while held (overrides the emitter set). Each emitter uses its own fire mode
+GunnerHandController.payload	payload	Payload
+GunnerHandController.payload.tip	rig へそのまま渡す整数。意味は受け手が決める	Integer passed to the rig as is; the receivers decide what it means
+GunnerHandController.collideMode	当たるとき	When it hits
+GunnerHandController.collideMode.opt	いつも|離してから	Always|After release
+GunnerHandController.collideMode.tip	離してから: 押している間は素通りし、離した後に触れた所へ「当たりの間隔」ごとに当たる	After release: passes through while held, then hits what it touches once per Hit interval
+GunnerHandController.releaseWindow	離した後の時間	Release window
+GunnerHandController.releaseWindow.tip	離してから当たれる最大の秒数	Seconds the released stream may still hit
+GunnerHandController.followBone	ボーン連動を入れる	Turn bone link on
+GunnerHandController.followBone.tip	持っている間だけ rig のボーン連動を入れる	Bone link on while held
+GunnerHandController.resetAimOnEnd	終わったら狙いを戻す	Reset aim on end
+GunnerHandController.resetAimOnEnd.tip	持ち終えたら rig の狙いを外し、射出口を休みの向きに戻す	When holding ends, clear the rig's aim so the emitters return to rest
+GunnerHandController.useEmitters	使う射出口の組	Emitter set
+GunnerHandController.useEmitters.tip	持っている間に狙い・連射・一斉射に使う射出口(ビット: 1 = 射出口0、2 = 射出口1、3 = 両方)。0 ならすべて(今までどおり)	Emitters used for aim, stream and volley while held (bits: 1 = emitter 0, 2 = emitter 1, 3 = both). 0 = all (as before)
+GunnerPickupInput.controller	Hand Controller	Hand Controller
+GunnerPickupInput.controller.tip	入力を渡す GunnerHandController	The GunnerHandController that receives the input
+GunnerPickupInput.pickup	Pickup	Pickup
+GunnerPickupInput.pickup.tip	空ならこの GameObject の VRC Pickup	Empty = the VRC Pickup on this GameObject
+GunnerPickupInput.hand	撃てる手	Shooting hand
+GunnerPickupInput.hand.opt	左手|右手|どちらでも	Left|Right|Either
+GunnerPickupInput.hand.tip	VR だけ。デスクトップは持つだけで撃てる	VR only. On desktop holding is enough
+GunnerMoveHold.holdWhileActive	撃つ間は動けなくする	Hold still while shooting
+GunnerMoveHold.holdWhileActive.tip	撃つ間、自分をその場に留める(歩く速さは変えない)	Keeps the local player in place while shooting (walk speed is not changed)
+GunnerMoveHold.releaseBlocked	解除を止める	Block release
+GunnerMoveHold.releaseBlocked.tip	真の間は解除しない(座席や罠が押さえているとき)	While true, never releases (a seat or trap holds the player)
+GunnerHitReceiver.wantsLateStep	毎フレーム呼ぶ	Late step
+GunnerHitReceiver.wantsLateStep.tip	着弾の端点を毎フレーム受け取る	Receive hit end points every frame
