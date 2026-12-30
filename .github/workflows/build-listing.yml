@@ -9,6 +9,9 @@ env:
 
 on:
   workflow_dispatch:
+  # 元のリポジトリだけで出した版を1日1回取り込む(急ぐときは手で実行する)
+  schedule:
+    - cron: '53 17 * * *'
   push:
     branches: [main]
     paths:

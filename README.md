@@ -30,7 +30,7 @@ Website/                   配布ページの雛形と、パッケージごと�
 2. できた PR をマージします。`CHANGELOG.md` があるパッケージは、同じ PR でそのバージョンの節を追加してください。
 3. `<パッケージ名>-<バージョン>` のタグで Release が作られ、配布ページに載ります。
 
-モノレポ化前のバージョンは、[vrc-gunner-scripts](https://github.com/mecaota/vrc-gunner-scripts) と [vrc-restraint-scripts](https://github.com/mecaota/vrc-restraint-scripts) の Releases から配布しています。この 2 つのリポジトリと Releases は削除しないでください。
+各パッケージが 1.0.0 になるまでは、元のリポジトリ（[vrc-gunner-scripts](https://github.com/mecaota/vrc-gunner-scripts)、[vrc-restraint-scripts](https://github.com/mecaota/vrc-restraint-scripts)）も並行して更新します。どちらで出したバージョンも、両方の配布 URL に載ります（反映は最長 1 日。急ぐときは **Build Repo Listing** を実行）。同じバージョン番号は片方だけで出してください。過去のバージョンの配布元でもあるため、2 つのリポジトリと Releases は削除しないでください。
 
 ### パッケージの追加
 

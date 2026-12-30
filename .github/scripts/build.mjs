@@ -5,7 +5,7 @@
 //                                     Website/<短い名前>/README.md があればそれを、無ければパッケージの README.md を使う
 //   /<短い名前>/guide/<言語>/         Website/<短い名前>/guide/<言語>/index.md
 //
-// モノレポ化の前の版は、元のリポジトリ(legacy-repos.json)の Releases からそのまま載せる。
+// 元のリポジトリ(legacy-repos.json)の Releases にある版も載せる。
 // そのため、元のリポジトリと Releases は消してはいけない(アーカイブはよい)。
 //
 // 環境変数:
@@ -44,13 +44,13 @@ async function main() {
   console.log(`Repository: ${repo}`);
   console.log(`Listing URL: ${listingUrl}`);
 
-  // 元のリポジトリの版を先に入れる。同じ版が両方にあるときは、配布済みの zip を優先する(SHA256 を変えない)
-  const manifests = [];
+  // 1.0.0 までは元のリポジトリでもリリースする。同じ版が両方にあるときは先に入れた方が勝つ。
+  // どちらの URL でも同じ zip(SHA256)になるよう、このリポジトリの版を先に入れる(元のリポジトリ側も同じ決まり)
+  const manifests = await collectManifests(await fetchReleases(repo));
   for (const [name, legacyRepo] of Object.entries(legacyRepos)) {
     const legacy = await collectManifests(await fetchReleases(legacyRepo));
     manifests.push(...legacy.filter((manifest) => manifest.name === name));
   }
-  manifests.push(...await collectManifests(await fetchReleases(repo)));
 
   const packages = readLocalPackages(manifests);
   mkdirSync(siteDir, { recursive: true });
