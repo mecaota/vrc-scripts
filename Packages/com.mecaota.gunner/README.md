@@ -14,13 +14,13 @@ Unity 6000.0.67f1 と VRChat Worlds SDK 3.10.0 以上が必要です。UdonSharp
 
 ### VCC(VRChat Creator Companion) / ALCOM から
 
-1. [配布ページ](https://github.pito.run/vrc-gunner-scripts/)を開き、上部の「Add to VCC」を押してリポジトリを追加します。
-   - ボタンが反応しない場合は、VCC の `Settings` → `Packages` → `Add Repository` に `https://github.pito.run/vrc-gunner-scripts/index.json` を貼り付けます。
+1. [配布ページ](https://github.pito.run/vrc-scripts/)を開き、上部の「Add to VCC」を押してリポジトリを追加します。
+   - ボタンが反応しない場合は、VCC の `Settings` → `Packages` → `Add Repository` に `https://github.pito.run/vrc-scripts/index.json` を貼り付けます。
 2. ワールドのプロジェクトを「Manage Project」で開き、「Gunner」を追加します。
 
 ### 手動インストール
 
-[Releases](https://github.com/mecaota/vrc-gunner-scripts/releases) から `com.mecaota.gunner-x.y.z.zip` をダウンロードし、Unity プロジェクトの `Packages/com.mecaota.gunner/` に展開してください。`.unitypackage` 版も用意しています。
+[Releases](https://github.com/mecaota/vrc-scripts/releases) から `com.mecaota.gunner-x.y.z.zip` をダウンロードし、Unity プロジェクトの `Packages/com.mecaota.gunner/` に展開してください。`.unitypackage` 版も用意しています。
 
 ## 撃つしくみ
 

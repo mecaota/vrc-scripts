@@ -1,126 +1,91 @@
 name: Build Release
 
-on: 
+# main の package.json が変わる push か "Run workflow" で、まだ公開していない版のパッケージだけを
+# リリースする。タグは「<パッケージ名>-<版>」。完了すると Build Repo Listing が動く。
+
+on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - Packages/*/package.json
 
+permissions:
+  contents: read
+
+# 同時に動くと同じ版を二重に出しうるので、1つずつ動かす
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
 
-  # Validate Repository Configuration
-  config:
+  verify:
+    uses: ./.github/workflows/verify.yml
+
+  plan:
+    needs: verify
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     outputs:
-      config_package: ${{ steps.config_package.outputs.configPackage }}
-      released: ${{ steps.check_tag.outputs.released }}
-      version: ${{ steps.check_tag.outputs.version }}
+      packages: ${{ steps.plan.outputs.packages }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    # Ensure that required repository variable has been created for the Package
-    - name: Validate Package Config
-      id: config_package
-      run: |
-        if [ "${{ vars.PACKAGE_NAME }}" != "" ]; then
-          echo "configPackage=true" >> $GITHUB_OUTPUT;
-        else
-          echo "configPackage=false" >> $GITHUB_OUTPUT;
-        fi
+      - name: List Unreleased Packages
+        id: plan
+        run: |
+          packages="$(node .github/scripts/packages.mjs unreleased)"
+          echo "packages=$packages" | tee -a "$GITHUB_OUTPUT"
 
-    - name: Checkout
-      if: steps.config_package.outputs.configPackage == 'true'
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-    - name: Check Tag
-      id: check_tag
-      if: steps.config_package.outputs.configPackage == 'true'
-      env:
-        PACKAGE_NAME: ${{ vars.PACKAGE_NAME }}
-      run: |
-        version="$(jq -r .version "Packages/$PACKAGE_NAME/package.json")"
-        tag="$(git ls-remote --tags --refs origin "refs/tags/$version")"
-        if [ -n "$tag" ]; then released=true; else released=false; fi
-        echo "released=$released" >> "$GITHUB_OUTPUT"
-        echo "version=$version" >> "$GITHUB_OUTPUT"
-
-  # Build and release the Package
-  # If the repository is not configured properly, this job will be skipped
-  build:
-    needs: config
+  release:
+    needs: plan
+    if: needs.plan.outputs.packages != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
+    name: release ${{ matrix.package.name }} ${{ matrix.package.version }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
-      packagePath: Packages/${{ vars.PACKAGE_NAME }}
-    if: needs.config.outputs.config_package == 'true' && (github.event_name == 'workflow_dispatch' || needs.config.outputs.released == 'false')
-    # Builds of the same version run one at a time, so the later one stops at the tag the earlier one created
-    concurrency:
-      group: release-${{ needs.config.outputs.version }}
-      cancel-in-progress: false
+      packagePath: Packages/${{ matrix.package.name }}
+      # タグの名前。zip と unitypackage の名前にも使う
+      release: ${{ matrix.package.name }}-${{ matrix.package.version }}
     steps:
-
-      # Checkout Local Repository
       - name: Checkout
-        uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The if above lets manual runs through
-      - name: Check Tag
-        env:
-          version: ${{ needs.config.outputs.version }}
-        run: |
-          tag="$(git ls-remote --tags --refs origin "refs/tags/$version")"
-          if [ -n "$tag" ]; then
-            echo "::error::タグ $version がもうあります。Bump Version で版を上げてから実行してください"
-            exit 1
-          fi
-
-      # Get the Package version based on the package.json file
-      - name: Get Version
-        id: version
-        uses: zoexx/github-action-json-file-properties@d02f28167f05bf70cd75352b11c25a4e8c39bf38
-        with: 
-            file_path: "${{ env.packagePath }}/package.json"
-            prop_path: "version"
-    
-      # Configure the Environment Variables needed for releasing the Package
-      - name: Set Environment Variables
-        run: |
-          echo "zipFile=${{ vars.PACKAGE_NAME }}-${{ steps.version.outputs.value }}".zip >> $GITHUB_ENV
-          echo "unityPackage=${{ vars.PACKAGE_NAME }}-${{ steps.version.outputs.value }}.unitypackage" >> $GITHUB_ENV
-          echo "version=${{ steps.version.outputs.value }}" >> $GITHUB_ENV
-
-      # Zip the Package for release
       - name: Create Package Zip
-        working-directory: "${{ env.packagePath }}"
-        run: zip -r "${{ github.workspace }}/${{ env.zipFile }}" .
-      
-      # Build a list of .meta files for future use
+        run: git archive --format=zip -o "$release.zip" "HEAD:$packagePath"
+
+      # フォルダの .meta も含めて一覧にする(create-unitypackage はフォルダの .meta も要る)
       - name: Track Package Meta Files
-        run: find "${{ env.packagePath }}/" -name \*.meta >> metaList
-      
-      # Make a UnityPackage version of the Package for release
+        run: find "$packagePath/" -name '*.meta' > metaList
+
       - name: Create UnityPackage
-        uses: pCYSl5EDgo/create-unitypackage@v1.2.3
+        uses: pCYSl5EDgo/create-unitypackage@b5c57408698b1fab8b3a84d4b67f767b8b7c0be9 # v1.2.3
         with:
-          package-path: ${{ env.unityPackage }}
+          package-path: ${{ env.release }}.unitypackage
           include-files: metaList
-      
-      # Make a release tag of the version from the package.json file 
-      - name: Create Tag
-        id: tag_version
-        uses: rickstaa/action-create-tag@a1c7777fcb2fee4f19b0f283ba888afa11678b72
-        with:
-          tag: "${{ env.version }}"
-      
-      # Publish the Release to GitHub
+
+      - name: Check Zip
+        env:
+          version: ${{ matrix.package.version }}
+        run: |
+          unzip -p "$release.zip" package.json | jq -e --arg v "$version" '.version == $v' >/dev/null \
+            || { echo "::error::zip の package.json が読めないか、版が違います"; exit 1; }
+          sha256sum "$release.zip" "$release.unitypackage" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Make Release
-        uses: softprops/action-gh-release@e798e6a1ede8d07b74ac4cdac6bdfa4cc1653907
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
+          tag_name: ${{ env.release }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ matrix.package.name }} ${{ matrix.package.version }}
           files: |
-            ${{ env.zipFile }}
-            ${{ env.unityPackage }}
+            ${{ env.release }}.zip
+            ${{ env.release }}.unitypackage
             ${{ env.packagePath }}/package.json
-          tag_name: ${{ env.version }}

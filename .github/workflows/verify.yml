@@ -1,0 +1,24 @@
+name: Verify
+
+# 公開してよい中身かを、Unity を使わずに確かめる(package.json、CHANGELOG、.meta と GUID の重複)。
+# U# のコンパイルとテストは Unity が要るので、ここではしない。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check Packages
+        run: node .github/scripts/packages.mjs verify

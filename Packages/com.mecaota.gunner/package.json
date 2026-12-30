@@ -17,9 +17,9 @@
     "gimmick",
     "projectile"
   ],
-  "documentationUrl": "https://github.com/mecaota/vrc-gunner-scripts",
-  "changelogUrl": "https://github.com/mecaota/vrc-gunner-scripts/blob/main/CHANGELOG.md",
-  "licensesUrl": "https://github.com/mecaota/vrc-gunner-scripts/blob/main/LICENSE",
+  "documentationUrl": "https://github.com/mecaota/vrc-scripts/tree/main/Packages/com.mecaota.gunner",
+  "changelogUrl": "https://github.com/mecaota/vrc-scripts/blob/main/Packages/com.mecaota.gunner/CHANGELOG.md",
+  "licensesUrl": "https://github.com/mecaota/vrc-scripts/blob/main/Packages/com.mecaota.gunner/LICENSE",
   "vpmDependencies": {
     "com.vrchat.worlds": ">=3.10.0"
   }

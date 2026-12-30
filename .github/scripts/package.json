@@ -1,5 +1,5 @@
 {
-  "name": "vrc-restraint-scripts-site",
+  "name": "vrc-scripts-site",
   "version": "0.0.0",
   "private": true,
   "description": "Builds the VPM listing (index.json) and the landing page for GitHub Pages",

@@ -23,7 +23,7 @@ Gunner は、VRChat のワールド向けのギミックです。アバターで
 
 ### Gunner を VCC で入れる
 
-1. 配布ページ `https://github.pito.run/vrc-gunner-scripts/` の「Add to VCC」を押す。
+1. 配布ページ `https://github.pito.run/vrc-scripts/` の「Add to VCC」を押す。
 2. VCC でプロジェクトの「Manage Project」を開き、Gunner を足す。
 
 ### Gunner の画面を日本語にする

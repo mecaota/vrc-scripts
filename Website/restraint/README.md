@@ -6,18 +6,18 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 
 ### VCC / ALCOM から導入する（推奨）
 
-1. [配布ページ](https://github.pito.run/vrc-restraint-scripts/) を開き、上部の **Add to VCC** ボタンを押します。
+1. [配布ページ](https://github.pito.run/vrc-scripts/) を開き、上部の **Add to VCC** ボタンを押します。
    反応しない場合は、VCC の `Settings` → `Packages` → `Add Repository` に次の URL を追加してください。
 
    ```text
-   https://github.pito.run/vrc-restraint-scripts/index.json
+   https://github.pito.run/vrc-scripts/index.json
    ```
 
 2. 対象プロジェクトの `Manage Project` から **Player Restraint Scripts** を追加します。
 
 ### 手動で導入する
 
-[Releases](https://github.com/mecaota/vrc-restraint-scripts/releases) から `.unitypackage` をダウンロードし、プロジェクトへインポートしてください。
+[Releases](https://github.com/mecaota/vrc-scripts/releases) から `.unitypackage` をダウンロードし、プロジェクトへインポートしてください。
 
 ## 動作環境
 
@@ -28,17 +28,17 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 
 | スクリプト | 概要 | 詳細 |
 | --- | --- | --- |
-| [RestraintCore](#restraintcore) | 装着状態の同期、ボーン追従、装着・解除イベントの発火を行う基幹部品 | [readme.md](Packages/com.mecaota.restraint/Runtime/Core/readme.md) |
-| [PlayerBoneConstraint](#playerboneconstraint) | `RestraintCore` の装着先ボーンへオブジェクトを追従させる | [readme.md](Packages/com.mecaota.restraint/Runtime/PlayerBoneConstraint/readme.md) |
-| [PlayerBonePairConstraint](#playerbonepairconstraint) | 2 本のボーンの間にオブジェクトの位置・向き・長さと太さを合わせる | [readme.md](Packages/com.mecaota.restraint/Runtime/PlayerBonePairConstraint/readme.md) |
-| [PlayerRestraintConstraint](#playerrestraintconstraint) | `RestraintCore` に装着されたローカルプレイヤーをオブジェクト位置に拘束する | [readme.md](Packages/com.mecaota.restraint/Runtime/PlayerRestraintConstraint/readme.md) |
-| [MovePositionByContact](#movepositionbycontact) | 接触したプレイヤーの最寄りボーンへ空いている `RestraintCore` を装着する | [readme.md](Packages/com.mecaota.restraint/Runtime/MovePositionByContact/readme.md) |
+| [RestraintCore](#restraintcore) | 装着状態の同期、ボーン追従、装着・解除イベントの発火を行う基幹部品 | [readme.md](../../Packages/com.mecaota.restraint/Runtime/Core/readme.md) |
+| [PlayerBoneConstraint](#playerboneconstraint) | `RestraintCore` の装着先ボーンへオブジェクトを追従させる | [readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerBoneConstraint/readme.md) |
+| [PlayerBonePairConstraint](#playerbonepairconstraint) | 2 本のボーンの間にオブジェクトの位置・向き・長さと太さを合わせる | [readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerBonePairConstraint/readme.md) |
+| [PlayerRestraintConstraint](#playerrestraintconstraint) | `RestraintCore` に装着されたローカルプレイヤーをオブジェクト位置に拘束する | [readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerRestraintConstraint/readme.md) |
+| [MovePositionByContact](#movepositionbycontact) | 接触したプレイヤーの最寄りボーンへ空いている `RestraintCore` を装着する | [readme.md](../../Packages/com.mecaota.restraint/Runtime/MovePositionByContact/readme.md) |
 | [PlayerPullController](#playerpullcontroller) | `RestraintCore` に装着されたローカルプレイヤーを目標位置へ引き寄せる | — |
-| [PlayerEncumbranceController](#playerencumbrancecontroller) | 移動速度・ジャンプ・重力の制限を重ね掛けし、動きにくさも管理する | [readme.md](Packages/com.mecaota.restraint/Runtime/PlayerEncumbranceController/readme.md) |
+| [PlayerEncumbranceController](#playerencumbrancecontroller) | 移動速度・ジャンプ・重力の制限を重ね掛けし、動きにくさも管理する | [readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerEncumbranceController/readme.md) |
 | [ObjectPullPush](#objectpullpush) | 対象オブジェクトを引き寄せる・押し出す | — |
 | [StickyLine](#stickyline) | 2 点間に糸状の線を `LineRenderer` で描画する | — |
 
-構成全体や変更履歴は [パッケージ README](Packages/com.mecaota.restraint/README.md) をご覧ください。
+構成全体や変更履歴は [パッケージ README](../../Packages/com.mecaota.restraint/README.md) をご覧ください。
 
 ### ネットワーク同期の仕組み
 
@@ -75,7 +75,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 | Notify Siblings | 同一 GameObject の他 UdonBehaviour へ固定イベントを送るか | `true` |
 | Requested Player Id / Bone / Channel | `AttachRequested()` / `SetBoneRequested()` 用の事前引数 | `-1` / `Hips` / `0` |
 
-詳しい API や仕様は [Core/readme.md](Packages/com.mecaota.restraint/Runtime/Core/readme.md) をご覧ください。
+詳しい API や仕様は [Core/readme.md](../../Packages/com.mecaota.restraint/Runtime/Core/readme.md) をご覧ください。
 
 ### PlayerBoneConstraint
 
@@ -101,7 +101,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 - `IsAttached()` : 追従中かつ対象プレイヤーが在室中なら `true` を返します
 - `targetPlayerId` : 追従中のプレイヤー ID です（`-1` = 未追従、読み取り専用）
 
-詳しい仕様は [PlayerBoneConstraint/readme.md](Packages/com.mecaota.restraint/Runtime/PlayerBoneConstraint/readme.md) をご覧ください。
+詳しい仕様は [PlayerBoneConstraint/readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerBoneConstraint/readme.md) をご覧ください。
 
 ### PlayerBonePairConstraint
 
@@ -110,7 +110,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 - 始点には `Target Bone`（または `Use Core Bone` が ON なら `Core` のボーン）、終点には `To Bone`（既定 `Neck`）を使います。
 - 基底の `Follow Position` / `Follow Rotation` / `Follow Scale` と各オフセットは使用しません。
 
-詳しい仕様は [PlayerBonePairConstraint/readme.md](Packages/com.mecaota.restraint/Runtime/PlayerBonePairConstraint/readme.md) をご覧ください。
+詳しい仕様は [PlayerBonePairConstraint/readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerBonePairConstraint/readme.md) をご覧ください。
 
 ### PlayerRestraintConstraint
 
@@ -130,7 +130,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 - プレイヤーが接地中は拘束位置の Y 座標をボーンの Y 以上に保ち、地面へ埋まらないよう補正します。
 - `OnBoneAttach()`、`OnBoneDetach()`、`Resync()`、`IsAttached()`、読み取り用 `targetPlayerId`、外部から毎フレーム書き込める動的オフセット `dynamicOffset` を備えています。
 
-詳しい仕様は [PlayerRestraintConstraint/readme.md](Packages/com.mecaota.restraint/Runtime/PlayerRestraintConstraint/readme.md) をご覧ください。
+詳しい仕様は [PlayerRestraintConstraint/readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerRestraintConstraint/readme.md) をご覧ください。
 
 ### MovePositionByContact
 
@@ -143,7 +143,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 
 `Cores` のうち `targetPlayerId >= 0`（装着中）の要素はスキップし、最初に空いている Core へ装着します。GameObject のアクティブ状態は変更しません。Trigger Collider や Send Collision Messages を有効にした Particle System と組み合わせて使います。
 
-詳しい仕様は [MovePositionByContact/readme.md](Packages/com.mecaota.restraint/Runtime/MovePositionByContact/readme.md) をご覧ください。
+詳しい仕様は [MovePositionByContact/readme.md](../../Packages/com.mecaota.restraint/Runtime/MovePositionByContact/readme.md) をご覧ください。
 
 ### PlayerPullController
 
@@ -169,7 +169,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 - **まとめ役**: `VRCPlayerObject` テンプレートのルートに置くと、各プレイヤーの複製が元の値の保存・復元と動きにくさの管理を受け持ちます。
 - **窓口**: シーン上の任意オブジェクトに置くと、`SendCustomEvent`（`SetSpeed` / `AddSpeed` / `SubtractSpeed` / `ResetSpeed`）や `RestraintCore` 連動で速度を変える入口になります。
 
-詳しい導入手順と API は [PlayerEncumbranceController/readme.md](Packages/com.mecaota.restraint/Runtime/PlayerEncumbranceController/readme.md) をご覧ください。
+詳しい導入手順と API は [PlayerEncumbranceController/readme.md](../../Packages/com.mecaota.restraint/Runtime/PlayerEncumbranceController/readme.md) をご覧ください。
 
 ### ObjectPullPush
 
@@ -209,7 +209,7 @@ VRChat ワールド向けの拘束ギミック用 UdonSharp スクリプト集�
 
 ## ライセンス
 
-[MIT No Attribution (MIT-0)](LICENSE)
+[MIT No Attribution (MIT-0)](../../Packages/com.mecaota.restraint/LICENSE)
 
 ## 作者
 
